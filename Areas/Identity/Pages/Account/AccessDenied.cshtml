@@ -1,0 +1,11 @@
+﻿@page
+@model AccessDeniedModel
+@{
+    ViewData["Title"] = "Доступ запрещён";
+}
+
+<header class="py-5">
+    <h1 class="text-danger">@ViewData["Title"]</h1>
+    <p class="lead">У вашей учётной записи нет прав для доступа к этой странице.</p>
+    <a class="btn btn-primary" asp-page="/Index" asp-area="">Вернуться в каталог</a>
+</header>

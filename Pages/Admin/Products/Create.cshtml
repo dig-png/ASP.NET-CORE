@@ -1,0 +1,18 @@
+@page
+@model ShopRazor.Pages.Admin.Products.CreateModel
+@{
+    ViewData["Title"] = "Новый товар";
+}
+
+<a class="small text-decoration-none" asp-page="./Index">&larr; К списку товаров</a>
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<form method="post" class="col-12 col-lg-8">
+    <partial name="_ProductForm" for="Product" />
+    <button type="submit" class="btn btn-primary">Добавить</button>
+    <a class="btn btn-link" asp-page="./Index">Отмена</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

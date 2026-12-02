@@ -1,0 +1,56 @@
+body {
+  background-color: #f7f8fa;
+}
+
+.navbar-brand {
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: #0d6efd;
+}
+
+/* Карточка товара */
+.product-card {
+  overflow: hidden;
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .08);
+  transform: translateY(-2px);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: #eef0f3;
+}
+
+.product-image-lg {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: #eef0f3;
+}
+
+/* Обрезка длинного описания в карточке до трёх строк */
+.text-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.border-top {
+  border-top: 1px solid #e5e5e5;
+}
+
+.border-bottom {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}

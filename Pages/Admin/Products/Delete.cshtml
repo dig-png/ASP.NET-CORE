@@ -1,0 +1,31 @@
+@page "{id:int}"
+@model ShopRazor.Pages.Admin.Products.DeleteModel
+@{
+    ViewData["Title"] = "Удаление товара";
+}
+
+<a class="small text-decoration-none" asp-page="./Index">&larr; К списку товаров</a>
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<div class="alert alert-warning col-12 col-lg-8">
+    <p class="mb-0">Товар будет удалён без возможности восстановления. Продолжить?</p>
+</div>
+
+<dl class="row col-12 col-lg-8">
+    <dt class="col-sm-3">Название</dt>
+    <dd class="col-sm-9">@Model.Product.Name</dd>
+
+    <dt class="col-sm-3">Категория</dt>
+    <dd class="col-sm-9">@Model.Product.Category</dd>
+
+    <dt class="col-sm-3">Цена</dt>
+    <dd class="col-sm-9">@Model.Product.Price.ToString("N0")&nbsp;₽</dd>
+
+    <dt class="col-sm-3">На складе</dt>
+    <dd class="col-sm-9">@Model.Product.StockQuantity&nbsp;шт.</dd>
+</dl>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a class="btn btn-link" asp-page="./Index">Отмена</a>
+</form>

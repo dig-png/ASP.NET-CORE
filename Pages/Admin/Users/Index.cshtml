@@ -1,0 +1,75 @@
+@page
+@model ShopRazor.Pages.Admin.Users.IndexModel
+@{
+    ViewData["Title"] = "Пользователи";
+}
+
+<div class="mb-3">
+    <a class="small text-decoration-none" asp-page="/Admin/Index">&larr; В админ-панель</a>
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="alert alert-success" role="status">@Model.StatusMessage</div>
+}
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th scope="col">Email</th>
+                <th scope="col">Имя</th>
+                <th scope="col">Роль</th>
+                <th scope="col" class="text-end">Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>
+                        @user.Email
+                        @if (user.IsCurrentUser)
+                        {
+                            <span class="badge text-bg-secondary ms-1">это вы</span>
+                        }
+                    </td>
+                    <td class="text-muted">@user.FullName</td>
+                    <td>
+                        @if (user.IsAdmin)
+                        {
+                            <span class="badge text-bg-success">Admin</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-light border">User</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @if (user.IsAdmin && user.IsCurrentUser)
+                        {
+                            <span class="text-muted small">—</span>
+                        }
+                        else if (user.IsAdmin)
+                        {
+                            <form method="post" asp-page-handler="ChangeRole">
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <input type="hidden" name="role" value="User" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Снять права</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form method="post" asp-page-handler="ChangeRole">
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <input type="hidden" name="role" value="Admin" />
+                                <button type="submit" class="btn btn-sm btn-outline-success">Сделать админом</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

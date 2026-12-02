@@ -1,0 +1,22 @@
+﻿@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Выход";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-5">
+        <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                <button type="submit" class="btn btn-primary">Выйти из аккаунта</button>
+            </form>
+        }
+        else
+        {
+            <p>Вы вышли из аккаунта.</p>
+            <a asp-page="/Index" asp-area="">Вернуться в каталог</a>
+        }
+    </div>
+</div>

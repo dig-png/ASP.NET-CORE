@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+
+# SQLite database (local demo data: password hashes, test users)
+app.db
+app.db-shm
+app.db-wal
+
+# IDE / OS
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

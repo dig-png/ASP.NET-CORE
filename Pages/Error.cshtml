@@ -1,0 +1,18 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="py-5">
+    <h1 class="display-6 text-danger">@Model.Title</h1>
+    <p class="lead">@Model.Message</p>
+    <a class="btn btn-primary" asp-page="/Index">Вернуться в каталог</a>
+
+    @if (Model.ShowRequestId)
+    {
+        <p class="text-muted small mt-4 mb-0">
+            Request ID: <code>@Model.RequestId</code>
+        </p>
+    }
+</div>

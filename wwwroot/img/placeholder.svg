@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Изображение товара отсутствует">
+  <rect width="800" height="600" fill="#eef0f3"/>
+  <g fill="none" stroke="#aab2bd" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="290" y="230" width="220" height="150" rx="12"/>
+    <path d="M270 400h260"/>
+    <path d="M400 380v20"/>
+  </g>
+  <text x="400" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#8a939e" text-anchor="middle">Нет изображения</text>
+</svg>

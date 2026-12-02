@@ -1,0 +1,52 @@
+@page "{id:int}"
+@model ProductModel
+@{
+    ViewData["Title"] = Model.Product.Name;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-page="/Index">Каталог</a></li>
+        @if (!string.IsNullOrWhiteSpace(Model.Product.Category))
+        {
+            <li class="breadcrumb-item text-muted">@Model.Product.Category</li>
+        }
+        <li class="breadcrumb-item active" aria-current="page">@Model.Product.Name</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-12 col-md-6">
+        <img src="@(string.IsNullOrWhiteSpace(Model.Product.ImageUrl) ? "/img/placeholder.svg" : Model.Product.ImageUrl)"
+             class="img-fluid rounded border product-image-lg" alt="@Model.Product.Name" />
+    </div>
+    <div class="col-12 col-md-6">
+        <h1 class="h3">@Model.Product.Name</h1>
+        @if (!string.IsNullOrWhiteSpace(Model.Product.Category))
+        {
+            <span class="badge text-bg-light mb-3">@Model.Product.Category</span>
+        }
+
+        <p class="display-6 fw-semibold">@Model.Product.Price.ToString("N0")&nbsp;₽</p>
+
+        @if (Model.Product.StockQuantity > 0)
+        {
+            <p class="text-success">В наличии: @Model.Product.StockQuantity&nbsp;шт.</p>
+        }
+        else
+        {
+            <p class="text-danger">Нет в наличии</p>
+        }
+
+        <button type="button" class="btn btn-primary btn-lg" disabled title="Корзина появится в следующей версии">
+            Добавить в корзину
+        </button>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Product.Description))
+        {
+            <hr />
+            <h2 class="h5">Описание</h2>
+            <p class="text-muted">@Model.Product.Description</p>
+        }
+    </div>
+</div>
