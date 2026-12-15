@@ -66,14 +66,14 @@ Pages/
   Index.cshtml(±cs)                 витрина: карточки товаров
   Product.cshtml(±cs)               /Product/{id} — детальная страница
   Error.cshtml(±cs)                 404 / 403 / 500
-  Shared/_Layout.cshtml             шапка, меню, футер
+  Shared/_Layout.cshtml             шапка, меню
   Shared/_LoginPartial.cshtml       вход/регистрация или профиль/выход
   Admin/Index.cshtml                дашборд /Admin
   Admin/Products/                   Index (список), Create, Edit, Delete, _ProductForm
   Admin/Users/Index.cshtml(±cs)     список пользователей, смена роли
 Areas/Identity/Pages/Account/       Register, Login, Logout, AccessDenied
 Areas/Identity/Pages/Account/Manage/ Index (профиль), ChangePassword, Email
-wwwroot/                            Bootstrap, site.css, img/placeholder.svg
+wwwroot/                            Bootstrap, site.css, img/products/*.jpg (фото товаров, источники в SOURCES.md)
 ```
 
 ## Соответствие требованиям ТЗ
@@ -86,7 +86,7 @@ wwwroot/                            Bootstrap, site.css, img/placeholder.svg
 | 3.1.4 Пользователи | `/Admin/Users`: список, выдача/снятие `Admin`; снять права с самого себя нельзя |
 | 3.2 Модель и БД | `Product` (Id, Name ≤200, Description ≤2000, Price > 0, ImageUrl, StockQuantity ≥ 0, Category, CreatedAt); `ApplicationDbContext`; миграция `InitialCreate` |
 | 3.2.4 Сидирование | Роли, администратор, 8 товаров |
-| 3.3 Витрина | `/` с карточками и заглушкой изображения, `/Product/{id}`, кнопка «Добавить в корзину» — заглушка (disabled) |
+| 3.3 Витрина | `/` с карточками и фотографиями товаров, `/Product/{id}`, кнопка «Добавить в корзину» — заглушка (disabled) |
 | 3.4 Админка | CRUD товаров с валидацией, подтверждение удаления, уведомления через `TempData` |
 | 3.5 Дизайн | Bootstrap 5, mobile-first сетка, русский интерфейс, контрастные тексты, шапка с ролью-зависимыми ссылками |
 | 4 Надёжность | `UseStatusCodePagesWithReExecute` → страницы 404/403; `UseExceptionHandler` для 500; логирование ошибок через `ILogger` |
